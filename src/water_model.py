@@ -5,12 +5,14 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 import pandas as pd
 import numpy as np
 import pickle
+import yaml
 from dvclive import Live
 
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
+n_estimators = yaml.safe_load(open('D:\exp-tracking-dvc\dvclive\params.yaml'))['n_estimators'] 
 
 # -----------------------------
 # Load Dataset
@@ -57,7 +59,7 @@ y_test = test_processed_data.iloc[:, -1].values
 # -----------------------------
 # Model Training
 # -----------------------------
-n_estimators = 500
+#n_estimators = 500
 
 clf = RandomForestClassifier(
     n_estimators=n_estimators,
